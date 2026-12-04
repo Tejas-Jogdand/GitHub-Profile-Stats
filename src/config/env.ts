@@ -10,6 +10,7 @@ export interface AppConfig {
   cardTheme: string;
   timezone: string;
   maxLanguages: number;
+  hideRank: boolean;
 }
 
 /**
@@ -33,6 +34,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     ? Number.parseInt(env.MAX_LANGUAGES, 10) || DEFAULT_CONFIG.MAX_LANGUAGES
     : DEFAULT_CONFIG.MAX_LANGUAGES;
 
+  const hideRank = env.HIDE_RANK !== undefined
+    ? env.HIDE_RANK.toLowerCase() === 'true' || env.HIDE_RANK === '1'
+    : DEFAULT_CONFIG.HIDE_RANK;
+
   return {
     githubToken,
     githubUsername,
@@ -41,6 +46,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     cardTheme,
     timezone,
     maxLanguages,
+    hideRank,
   };
 }
 

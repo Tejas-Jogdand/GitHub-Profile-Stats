@@ -39,6 +39,8 @@ describe('API Fetcher Layer', () => {
     const result = await fetchUserProfile(mockOctokit, 'octocat');
 
     expect(result.profile.login).toBe('octocat');
+    expect(result.profile.followers?.totalCount).toBe(32);
+    expect(result.profile.contributionsCollection.totalPullRequestReviewContributions).toBe(18);
     expect(result.profile.repositories.nodes.length).toBe(3);
     expect(result.profile.repositoriesContributedTo?.totalCount).toBe(6);
     expect(result.rateLimit.remaining).toBe(4995);

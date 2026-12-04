@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import { loadConfig, validateApiToken } from './config/env.js';
 import { fetchGitHubData } from './api/fetcher.js';
 import { calculateOverview } from './metrics/overview.js';
+import { calculateRank } from './metrics/rank.js';
 import { calculateStreak } from './metrics/streak.js';
 import { calculateLanguages } from './metrics/languages.js';
 import { getTheme } from './render/themes.js';
@@ -64,7 +65,7 @@ export async function run(): Promise<void> {
     } catch (err: unknown) {
       console.warn('⚠️  GITHUB_TOKEN is missing or empty.');
       console.log('💡 Tip: Pass --mock (e.g. npm run dev -- --mock) to test locally with offline fixture data,\n' +
-                  '   or set GITHUB_TOKEN in your .env file.\n');
+        '   or set GITHUB_TOKEN in your .env file.\n');
       throw err;
     }
 
@@ -95,8 +96,18 @@ export async function run(): Promise<void> {
     {
       includeHistory: config.fetchMultiYear,
       repositoriesContributedToCount: profile.repositoriesContributedTo?.totalCount,
+      followersCount: profile.followers?.totalCount ?? 0,
     }
   );
+
+  const rankResult = calculateRank({
+    stars: overviewStats.totalStars,
+    commits: overviewStats.totalCommits,
+    prs: overviewStats.totalPRs,
+    issues: overviewStats.totalIssues,
+    reviews: overviewStats.totalReviews ?? 0,
+    followers: overviewStats.followers ?? 0,
+  });
 
   const streakStats = calculateStreak(
     profile.contributionsCollection,
@@ -109,7 +120,7 @@ export async function run(): Promise<void> {
   });
 
   // Log calculated metrics summary
-  console.log(`   ⭐ Stars: ${overviewStats.totalStars.toLocaleString()}`);
+  console.log(`   ⭐ Stars: ${overviewStats.totalStars.toLocaleString()} | 🏆 Rank: ${rankResult.level} (Top ${rankResult.percentile.toFixed(1)}%)`);
   console.log(`   📦 Commits: ${overviewStats.totalCommits.toLocaleString()} | PRs: ${overviewStats.totalPRs} | Issues: ${overviewStats.totalIssues}`);
   console.log(`   🔥 Current Streak: ${streakStats.currentStreak} days | Longest: ${streakStats.longestStreak} days`);
   console.log(`   💻 Top Languages: ${languageStats.languages.map((l) => `${l.name} (${l.percentage}%)`).join(', ')}`);
@@ -118,7 +129,12 @@ export async function run(): Promise<void> {
   const theme = getTheme(config.cardTheme);
   console.log(`\n🎨 Rendering SVG cards using theme "${theme.name}"...`);
 
-  const overviewSvg = renderOverviewCard(overviewStats, { username, theme });
+  const overviewSvg = renderOverviewCard(overviewStats, {
+    username,
+    theme,
+    hideRank: config.hideRank,
+    rank: rankResult,
+  });
   const streakSvg = renderStreakCard(streakStats, { theme });
   const languagesSvg = renderLanguagesCard(languageStats, { theme });
 

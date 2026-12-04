@@ -22,6 +22,7 @@ describe('Overview Metrics Calculator', () => {
     expect(result.totalPRs).toBe(28);
     expect(result.totalIssues).toBe(12);
     expect(result.totalContributedTo).toBe(6);
+    expect(result.totalReviews).toBe(18);
   });
 
   it('should accumulate historical counts when includeHistory is true', () => {
@@ -48,6 +49,8 @@ describe('Overview Metrics Calculator', () => {
     expect(result.totalIssues).toBe(17);
     // 3 + 6 = 9 contributed repos
     expect(result.totalContributedTo).toBe(9);
+    // 10 + 18 = 28 reviews
+    expect(result.totalReviews).toBe(28);
   });
 
   it('should avoid double-counting contributions by not adding primaryCollection when historicalCollections are provided', () => {

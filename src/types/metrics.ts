@@ -6,6 +6,25 @@ export interface OverviewStats {
   totalPRs: number;
   totalIssues: number;
   totalContributedTo: number;
+  totalReviews?: number;
+  followers?: number;
+}
+
+export type RankLevel = 'S' | 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C';
+
+export interface RankInput {
+  commits: number;
+  prs: number;
+  issues: number;
+  reviews: number;
+  stars: number;
+  followers: number;
+}
+
+export interface RankResult {
+  level: RankLevel;
+  percentile: number;
+  score: number;
 }
 
 export interface StreakStats {

@@ -9,12 +9,16 @@
     "login": "octocat",
     "name": "The Octocat",
     "createdAt": "2024-01-01T00:00:00Z",
+    "followers": {
+      "totalCount": 32
+    },
     "repositoriesContributedTo": {
       "totalCount": 6
     },
     "contributionsCollection": {
       "totalCommitContributions": 142,
       "totalPullRequestContributions": 28,
+      "totalPullRequestReviewContributions": 18,
       "totalIssueContributions": 12,
       "totalRepositoryContributions": 6,
       "restrictedContributionsCount": 35,

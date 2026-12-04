@@ -4,6 +4,7 @@ import { OverviewStats } from '../types/metrics.js';
 export interface OverviewCalculationOptions {
   includeHistory?: boolean;
   repositoriesContributedToCount?: number;
+  followersCount?: number;
 }
 
 /**
@@ -44,6 +45,11 @@ export function calculateOverview(
     0
   );
 
+  const totalReviews = collections.reduce(
+    (sum, col) => sum + (col.totalPullRequestReviewContributions || 0),
+    0
+  );
+
   // Calculate total contributed to:
   // If lifetime repositoriesContributedToCount is provided and includeHistory is true,
   // use the exact unique count from GitHub API to avoid cross-year duplicate counting.
@@ -67,5 +73,7 @@ export function calculateOverview(
     totalPRs,
     totalIssues,
     totalContributedTo,
+    totalReviews,
+    followers: options.followersCount ?? 0,
   };
 }

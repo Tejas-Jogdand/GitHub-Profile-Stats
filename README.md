@@ -3,7 +3,7 @@
 A lightweight, modular, and dependency-free GitHub stats generator built from scratch with **TypeScript**, **Node.js**, and the official **GitHub GraphQL API**.
 
 Generates 3 customizable, responsive SVG cards for your GitHub Profile README and updates them automatically via **GitHub Actions**:
-1. **GitHub Overview Card** (Stars, Commits, PRs, Issues, Contributed Repositories)
+1. **GitHub Overview Card** (Stars, Commits, PRs, Issues, Contributed Repositories, and Developer Rank/Grade Gauge)
 2. **Contribution Streak Card** (Total Contributions, Current Streak with grace period, All-time Longest Streak)
 3. **Most Used Languages Card** (Proportional multi-segment progress bar & legend)
 
@@ -90,6 +90,7 @@ This will read the fixture datasets in `tests/fixtures/` and output all 3 SVGs t
    GITHUB_USERNAME=your-username
    CARD_THEME=github-dark
    FETCH_MULTI_YEAR=true
+   HIDE_RANK=false
    ```
 4. Run the generator:
    ```bash
@@ -112,6 +113,7 @@ The repository includes a ready-to-run GitHub Action in [`.github/workflows/upda
    - `CARD_THEME`: `github-dark` | `tokyo-night` | `dracula` | `minimal-light`
    - `FETCH_MULTI_YEAR`: `true` | `false`
    - `TIMEZONE`: `UTC` | `Asia/Kolkata` | `America/New_York`
+   - `HIDE_RANK`: `false` (default, shows circular rank gauge) | `true` (hides rank gauge)
 5. Go to the **Actions** tab, select **Update GitHub Stats Cards**, and click **Run workflow** to test manual execution.
 6. The workflow will run automatically every day at `00:00 UTC` and commit changes only when stats have updated.
 
