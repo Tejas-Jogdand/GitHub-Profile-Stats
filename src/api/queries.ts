@@ -28,9 +28,13 @@ export const GET_USER_PROFILE = `
       login
       name
       createdAt
+      followers {
+        totalCount
+      }
       contributionsCollection {
         totalCommitContributions
         totalPullRequestContributions
+        totalPullRequestReviewContributions
         totalIssueContributions
         totalRepositoryContributions
         restrictedContributionsCount
@@ -130,6 +134,7 @@ export const GET_YEARLY_CONTRIBUTIONS = `
       contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
         totalPullRequestContributions
+        totalPullRequestReviewContributions
         totalIssueContributions
         totalRepositoryContributions
         restrictedContributionsCount

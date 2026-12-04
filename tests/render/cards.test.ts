@@ -45,6 +45,46 @@ describe('SVG Render Engine & Themes', () => {
     expect(svg).toContain(theme.background);
   });
 
+  it('should render the circular rank gauge on the Overview card by default (hideRank: false)', () => {
+    const stats: OverviewStats = {
+      totalStars: 500,
+      totalCommits: 800,
+      totalPRs: 250,
+      totalIssues: 60,
+      totalContributedTo: 15,
+      totalReviews: 20,
+      followers: 120,
+    };
+
+    const svg = renderOverviewCard(stats, { username: 'octocat', theme, hideRank: false });
+
+    expect(svg).toContain('class="rank-gauge"');
+    expect(svg).toContain('class="rank-circle"');
+    expect(svg).toContain('stroke-dasharray');
+    expect(svg).toContain('stroke-dashoffset');
+    expect(svg).toContain('A+');
+    // Left-column value alignment leaves space for the gauge
+    expect(svg).toContain('x="325"');
+  });
+
+  it('should hide the rank gauge and span stats full width when hideRank is true', () => {
+    const stats: OverviewStats = {
+      totalStars: 500,
+      totalCommits: 800,
+      totalPRs: 250,
+      totalIssues: 60,
+      totalContributedTo: 15,
+      totalReviews: 20,
+      followers: 120,
+    };
+
+    const svg = renderOverviewCard(stats, { username: 'octocat', theme, hideRank: true });
+
+    expect(svg).not.toContain('class="rank-gauge"');
+    expect(svg).not.toContain('class="rank-circle"');
+    expect(svg).toContain('x="470"');
+  });
+
   it('should render a valid Streak SVG card with hero stats and subtext', () => {
     const stats: StreakStats = {
       currentStreak: 7,

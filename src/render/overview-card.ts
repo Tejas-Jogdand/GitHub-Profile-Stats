@@ -1,19 +1,23 @@
-import { OverviewStats } from '../types/metrics.js';
+import { OverviewStats, RankResult } from '../types/metrics.js';
 import { CardTheme } from '../types/render.js';
 import { CARD_DIMENSIONS } from '../config/constants.js';
 import { renderCardWrapper, escapeXml } from './components/card.js';
 import { renderIcon } from './components/icons.js';
+import { renderRankGauge } from './components/rank-gauge.js';
+import { calculateRank } from '../metrics/rank.js';
 
 export interface OverviewCardOptions {
   username?: string;
   theme: CardTheme;
+  hideRank?: boolean;
+  rank?: RankResult;
 }
 
 /**
  * Renders the GitHub Overview statistics SVG card.
  */
 export function renderOverviewCard(stats: OverviewStats, options: OverviewCardOptions): string {
-  const { username, theme } = options;
+  const { username, theme, hideRank = false } = options;
   const { width, height, borderRadius } = CARD_DIMENSIONS.OVERVIEW;
 
   const title = username
@@ -50,6 +54,7 @@ export function renderOverviewCard(stats: OverviewStats, options: OverviewCardOp
 
   const startY = 66;
   const rowHeight = 24;
+  const valueX = hideRank ? width - 25 : 325;
 
   const rowsMarkup = items
     .map((item, index) => {
@@ -61,9 +66,31 @@ export function renderOverviewCard(stats: OverviewStats, options: OverviewCardOp
     <!-- ${item.label} -->
     ${iconMarkup}
     <text class="stat-label" x="50" y="${y}">${item.label}:</text>
-    <text class="stat-value" x="${width - 25}" y="${y}" text-anchor="end">${item.value}</text>`;
+    <text class="stat-value" x="${valueX}" y="${y}" text-anchor="end">${item.value}</text>`;
     })
     .join('');
+
+  const rankResult = !hideRank
+    ? options.rank ??
+      calculateRank({
+        stars: stats.totalStars,
+        commits: stats.totalCommits,
+        prs: stats.totalPRs,
+        issues: stats.totalIssues,
+        reviews: stats.totalReviews ?? 0,
+        followers: stats.followers ?? 0,
+      })
+    : null;
+
+  const gaugeMarkup = rankResult
+    ? renderRankGauge(rankResult, {
+        cx: 412,
+        cy: 112,
+        radius: 40,
+        strokeWidth: 6,
+        theme,
+      })
+    : '';
 
   return renderCardWrapper({
     width,
@@ -72,6 +99,6 @@ export function renderOverviewCard(stats: OverviewStats, options: OverviewCardOp
     title,
     titleIcon: 'repo',
     theme,
-    bodyContent: rowsMarkup,
+    bodyContent: `${rowsMarkup}${gaugeMarkup}`,
   });
 }

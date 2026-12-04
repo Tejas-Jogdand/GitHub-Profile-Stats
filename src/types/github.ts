@@ -23,6 +23,7 @@ export interface ContributionCalendar {
 export interface ContributionsCollection {
   totalCommitContributions: number;
   totalPullRequestContributions: number;
+  totalPullRequestReviewContributions?: number;
   totalIssueContributions: number;
   totalRepositoryContributions: number;
   restrictedContributionsCount?: number;
@@ -60,6 +61,9 @@ export interface UserProfileData {
   login: string;
   name: string | null;
   createdAt: string;
+  followers?: {
+    totalCount: number;
+  };
   contributionsCollection: ContributionsCollection;
   repositories: RepositoriesConnection;
   repositoriesContributedTo?: {

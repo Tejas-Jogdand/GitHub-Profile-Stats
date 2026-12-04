@@ -13,6 +13,7 @@ describe('Configuration Loader', () => {
     expect(config.cardTheme).toBe('github-dark');
     expect(config.timezone).toBe('UTC');
     expect(config.maxLanguages).toBe(5);
+    expect(config.hideRank).toBe(false);
   });
 
   it('should parse custom environment variables correctly', () => {
@@ -24,6 +25,7 @@ describe('Configuration Loader', () => {
       CARD_THEME: 'dracula',
       TIMEZONE: 'Asia/Kolkata',
       MAX_LANGUAGES: '8',
+      HIDE_RANK: 'true',
     };
 
     const config = loadConfig(customEnv);
@@ -35,6 +37,7 @@ describe('Configuration Loader', () => {
     expect(config.cardTheme).toBe('dracula');
     expect(config.timezone).toBe('Asia/Kolkata');
     expect(config.maxLanguages).toBe(8);
+    expect(config.hideRank).toBe(true);
   });
 
   it('should throw an error when validateApiToken is called with an empty token', () => {

@@ -9,6 +9,7 @@
     "contributionsCollection": {
       "totalCommitContributions": 98,
       "totalPullRequestContributions": 15,
+      "totalPullRequestReviewContributions": 10,
       "totalIssueContributions": 5,
       "totalRepositoryContributions": 3,
       "restrictedContributionsCount": 10,

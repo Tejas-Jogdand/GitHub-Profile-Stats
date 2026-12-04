@@ -25,6 +25,7 @@ export const DEFAULT_CONFIG = {
   CARD_THEME: 'github-dark',
   TIMEZONE: 'UTC',
   MAX_LANGUAGES: 5,
+  HIDE_RANK: false,
 } as const;
 
 /**
