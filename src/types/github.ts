@@ -44,6 +44,7 @@ export interface RepositoryNode {
   name: string;
   stargazerCount: number;
   isFork: boolean;
+  isPrivate?: boolean;
   languages?: {
     edges: LanguageEdge[];
   };

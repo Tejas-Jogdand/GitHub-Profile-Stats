@@ -14,6 +14,7 @@ describe('Configuration Loader', () => {
     expect(config.timezone).toBe('UTC');
     expect(config.maxLanguages).toBe(5);
     expect(config.hideRank).toBe(false);
+    expect(config.includePrivate).toBe(true);
   });
 
   it('should parse custom environment variables correctly', () => {
@@ -26,6 +27,7 @@ describe('Configuration Loader', () => {
       TIMEZONE: 'Asia/Kolkata',
       MAX_LANGUAGES: '8',
       HIDE_RANK: 'true',
+      INCLUDE_PRIVATE: 'false',
     };
 
     const config = loadConfig(customEnv);
@@ -38,6 +40,7 @@ describe('Configuration Loader', () => {
     expect(config.timezone).toBe('Asia/Kolkata');
     expect(config.maxLanguages).toBe(8);
     expect(config.hideRank).toBe(true);
+    expect(config.includePrivate).toBe(false);
   });
 
   it('should throw an error when validateApiToken is called with an empty token', () => {

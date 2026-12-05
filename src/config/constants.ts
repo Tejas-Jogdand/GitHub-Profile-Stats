@@ -26,6 +26,7 @@ export const DEFAULT_CONFIG = {
   TIMEZONE: 'UTC',
   MAX_LANGUAGES: 5,
   HIDE_RANK: false,
+  INCLUDE_PRIVATE: true,
 } as const;
 
 /**

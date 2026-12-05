@@ -49,6 +49,7 @@ jobs:
           CARD_THEME: ${{ vars.CARD_THEME || 'github-dark' }}
           TIMEZONE: ${{ vars.TIMEZONE || 'Asia/Kolkata' }}
           HIDE_RANK: ${{ vars.HIDE_RANK || 'false' }}
+          INCLUDE_PRIVATE: ${{ vars.INCLUDE_PRIVATE || 'true' }}
         run: npm start
 
       - name: Commit and push updated SVGs

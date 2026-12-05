@@ -77,6 +77,60 @@ describe('Languages Metrics Calculator', () => {
     expect(result.languages[0].name).toBe('Rust');
   });
 
+  it('should exclude private repositories when includePrivate is false', () => {
+    const repos: RepositoryNode[] = [
+      {
+        name: 'public-repo',
+        stargazerCount: 1,
+        isFork: false,
+        isPrivate: false,
+        languages: {
+          edges: [{ size: 5000, node: { name: 'Rust', color: '#dea584' } }],
+        },
+      },
+      {
+        name: 'private-repo',
+        stargazerCount: 1,
+        isFork: false,
+        isPrivate: true,
+        languages: {
+          edges: [{ size: 90000, node: { name: 'TypeScript', color: '#3178c6' } }],
+        },
+      },
+    ];
+
+    const result = calculateLanguages(repos, { includePrivate: false });
+
+    expect(result.totalBytes).toBe(5000);
+    expect(result.languages.map((language) => language.name)).toEqual(['Rust']);
+  });
+
+  it('should include private repositories by default and when enabled', () => {
+    const repos: RepositoryNode[] = [
+      {
+        name: 'public-repo',
+        stargazerCount: 1,
+        isFork: false,
+        isPrivate: false,
+        languages: {
+          edges: [{ size: 5000, node: { name: 'Rust', color: '#dea584' } }],
+        },
+      },
+      {
+        name: 'private-repo',
+        stargazerCount: 1,
+        isFork: false,
+        isPrivate: true,
+        languages: {
+          edges: [{ size: 90000, node: { name: 'TypeScript', color: '#3178c6' } }],
+        },
+      },
+    ];
+
+    expect(calculateLanguages(repos).totalBytes).toBe(95000);
+    expect(calculateLanguages(repos, { includePrivate: true }).totalBytes).toBe(95000);
+  });
+
   it('should return empty list when no repositories or languages exist', () => {
     const result = calculateLanguages([]);
 

@@ -91,6 +91,7 @@ This will read the fixture datasets in `tests/fixtures/` and output all 3 SVGs t
    CARD_THEME=github-dark
    FETCH_MULTI_YEAR=true
    HIDE_RANK=false
+   INCLUDE_PRIVATE=true
    ```
 4. Run the generator:
    ```bash
@@ -114,6 +115,7 @@ The repository includes a ready-to-run GitHub Action in [`.github/workflows/upda
    - `FETCH_MULTI_YEAR`: `true` | `false`
    - `TIMEZONE`: `UTC` | `Asia/Kolkata` | `America/New_York`
    - `HIDE_RANK`: `false` (default, shows circular rank gauge) | `true` (hides rank gauge)
+   - `INCLUDE_PRIVATE`: `true` (default, includes private repositories in language stats) | `false` (public repositories only)
 5. Go to the **Actions** tab, select **Update GitHub Stats Cards**, and click **Run workflow** to test manual execution.
 6. The workflow will run automatically every day at `00:00 UTC` and commit changes only when stats have updated.
 
