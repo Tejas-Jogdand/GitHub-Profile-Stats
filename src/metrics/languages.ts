@@ -6,6 +6,7 @@ export interface LanguageCalculationOptions {
   maxLanguages?: number;
   ignoredLanguages?: string[];
   includeForks?: boolean;
+  includePrivate?: boolean;
 }
 
 /**
@@ -19,11 +20,13 @@ export function calculateLanguages(
   const maxLanguages = options.maxLanguages ?? 5;
   const ignored = new Set((options.ignoredLanguages || []).map((l) => l.toLowerCase()));
   const includeForks = options.includeForks ?? false;
+  const includePrivate = options.includePrivate ?? true;
 
   const byteMap = new Map<string, { bytes: number; color: string }>();
 
   for (const repo of repositories) {
     if (!includeForks && repo.isFork) continue;
+    if (!includePrivate && repo.isPrivate === true) continue;
 
     const edges = repo.languages?.edges || [];
     for (const edge of edges) {

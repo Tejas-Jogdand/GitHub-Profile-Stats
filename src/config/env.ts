@@ -11,6 +11,7 @@ export interface AppConfig {
   timezone: string;
   maxLanguages: number;
   hideRank: boolean;
+  includePrivate: boolean;
 }
 
 /**
@@ -38,6 +39,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     ? env.HIDE_RANK.toLowerCase() === 'true' || env.HIDE_RANK === '1'
     : DEFAULT_CONFIG.HIDE_RANK;
 
+  const includePrivate = env.INCLUDE_PRIVATE !== undefined
+    ? env.INCLUDE_PRIVATE.toLowerCase() === 'true' || env.INCLUDE_PRIVATE === '1'
+    : DEFAULT_CONFIG.INCLUDE_PRIVATE;
+
   return {
     githubToken,
     githubUsername,
@@ -47,6 +52,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     timezone,
     maxLanguages,
     hideRank,
+    includePrivate,
   };
 }
 

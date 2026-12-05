@@ -68,6 +68,7 @@ export const GET_USER_PROFILE = `
           name
           stargazerCount
           isFork
+          isPrivate
           languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
@@ -107,6 +108,7 @@ export const GET_MORE_REPOSITORIES = `
           name
           stargazerCount
           isFork
+          isPrivate
           languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size

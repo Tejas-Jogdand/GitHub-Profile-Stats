@@ -117,6 +117,7 @@ export async function run(): Promise<void> {
 
   const languageStats = calculateLanguages(repositories, {
     maxLanguages: config.maxLanguages,
+    includePrivate: config.includePrivate,
   });
 
   // Log calculated metrics summary
