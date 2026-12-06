@@ -75,12 +75,12 @@
     <rect x="25" y="56" width="445" height="10" rx="5" fill="#21262d" />
     <!-- Segmented progress -->
     <g clip-path="url(#progress-bar-clip)">
-      <rect x="25" y="56" width="173.6" height="10" fill="#f1e05a" />
-      <rect x="198.55" y="56" width="67.6" height="10" fill="#e34c26" />
-      <rect x="266.19" y="56" width="59.6" height="10" fill="#3178c6" />
-      <rect x="325.82" y="56" width="42.3" height="10" fill="#4F5D95" />
-      <rect x="368.09499999999997" y="56" width="41.8" height="10" fill="#663399" />
-      <rect x="409.92499999999995" y="56" width="60.5" height="10" fill="#8b949e" />
+      <rect x="25" y="56" width="173.1" height="10" fill="#f1e05a" />
+      <rect x="198.10500000000002" y="56" width="67.2" height="10" fill="#e34c26" />
+      <rect x="265.3" y="56" width="59.6" height="10" fill="#3178c6" />
+      <rect x="324.93" y="56" width="42.3" height="10" fill="#4F5D95" />
+      <rect x="367.205" y="56" width="41.8" height="10" fill="#663399" />
+      <rect x="409.03499999999997" y="56" width="60.5" height="10" fill="#8b949e" />
     </g>
   
 
@@ -90,13 +90,13 @@
       <g>
         <circle cx="30" cy="92" r="5" fill="#f1e05a" />
         <text class="stat-label" x="43" y="96">JavaScript</text>
-        <text class="stat-value" x="227.5" y="96" text-anchor="end">39.0%</text>
+        <text class="stat-value" x="227.5" y="96" text-anchor="end">38.9%</text>
       </g>
 
       <g>
         <circle cx="252.5" cy="92" r="5" fill="#e34c26" />
         <text class="stat-label" x="265.5" y="96">HTML</text>
-        <text class="stat-value" x="450" y="96" text-anchor="end">15.2%</text>
+        <text class="stat-value" x="450" y="96" text-anchor="end">15.1%</text>
       </g>
 
       <g>
