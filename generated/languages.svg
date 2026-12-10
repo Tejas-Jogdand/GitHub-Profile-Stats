@@ -80,7 +80,7 @@
       <rect x="265.3" y="56" width="59.6" height="10" fill="#3178c6" />
       <rect x="324.93" y="56" width="42.3" height="10" fill="#4F5D95" />
       <rect x="367.205" y="56" width="41.8" height="10" fill="#663399" />
-      <rect x="409.03499999999997" y="56" width="60.5" height="10" fill="#8b949e" />
+      <rect x="409.03499999999997" y="56" width="61.0" height="10" fill="#8b949e" />
     </g>
   
 
@@ -120,7 +120,7 @@
       <g>
         <circle cx="252.5" cy="148" r="5" fill="#8b949e" />
         <text class="stat-label" x="265.5" y="152">Other</text>
-        <text class="stat-value" x="450" y="152" text-anchor="end">13.6%</text>
+        <text class="stat-value" x="450" y="152" text-anchor="end">13.7%</text>
       </g>
     </g>
   
