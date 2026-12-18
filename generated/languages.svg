@@ -75,12 +75,12 @@
     <rect x="25" y="56" width="445" height="10" rx="5" fill="#21262d" />
     <!-- Segmented progress -->
     <g clip-path="url(#progress-bar-clip)">
-      <rect x="25" y="56" width="172.2" height="10" fill="#f1e05a" />
-      <rect x="197.215" y="56" width="66.8" height="10" fill="#e34c26" />
-      <rect x="263.96500000000003" y="56" width="59.2" height="10" fill="#3178c6" />
-      <rect x="323.15" y="56" width="42.3" height="10" fill="#4F5D95" />
-      <rect x="365.42499999999995" y="56" width="41.4" height="10" fill="#663399" />
-      <rect x="406.80999999999995" y="56" width="62.7" height="10" fill="#8b949e" />
+      <rect x="25" y="56" width="171.8" height="10" fill="#f1e05a" />
+      <rect x="196.77" y="56" width="66.8" height="10" fill="#e34c26" />
+      <rect x="263.52" y="56" width="59.2" height="10" fill="#3178c6" />
+      <rect x="322.70500000000004" y="56" width="41.8" height="10" fill="#4F5D95" />
+      <rect x="364.535" y="56" width="41.4" height="10" fill="#663399" />
+      <rect x="405.92" y="56" width="64.5" height="10" fill="#8b949e" />
     </g>
   
 
@@ -90,7 +90,7 @@
       <g>
         <circle cx="30" cy="92" r="5" fill="#f1e05a" />
         <text class="stat-label" x="43" y="96">JavaScript</text>
-        <text class="stat-value" x="227.5" y="96" text-anchor="end">38.7%</text>
+        <text class="stat-value" x="227.5" y="96" text-anchor="end">38.6%</text>
       </g>
 
       <g>
@@ -108,7 +108,7 @@
       <g>
         <circle cx="252.5" cy="120" r="5" fill="#4F5D95" />
         <text class="stat-label" x="265.5" y="124">PHP</text>
-        <text class="stat-value" x="450" y="124" text-anchor="end">9.5%</text>
+        <text class="stat-value" x="450" y="124" text-anchor="end">9.4%</text>
       </g>
 
       <g>
@@ -120,7 +120,7 @@
       <g>
         <circle cx="252.5" cy="148" r="5" fill="#8b949e" />
         <text class="stat-label" x="265.5" y="152">Other</text>
-        <text class="stat-value" x="450" y="152" text-anchor="end">14.1%</text>
+        <text class="stat-value" x="450" y="152" text-anchor="end">14.5%</text>
       </g>
     </g>
   
